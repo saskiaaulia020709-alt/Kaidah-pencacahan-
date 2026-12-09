@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Pencacahan</title>
+<meta name="claude:search" content="Game kuis belajar matematika materi Kaidah Pencacahan dalam bahasa Indonesia: aturan penjumlahan, perkalian, faktorial, permutasi, dan kombinasi. Pemain mengisi nama dan kelas, membaca tujuan dan materi, lalu menjawab soal pilihan A sampai E di level mudah, sedang, dan sulit dengan nyawa, skor, dan bintang.">
+<style>
+:root{--bg:#eefaf6;--card:#fff;--tx:#12302a;--mut:#4f7a6f;--pri:#0f9d83;--pri2:#ff8a3d;--ok:#1f9d63;--bad:#d64545;--bd:#cfeae2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e211d;--card:#16312b;--tx:#e9fbf5;--mut:#9fd0c3;--pri:#3fd9bb;--pri2:#ffa05c;--ok:#47d18c;--bad:#ff7a7a;--bd:#25483f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e211d;--card:#16312b;--tx:#e9fbf5;--mut:#9fd0c3;--pri:#3fd9bb;--pri2:#ffa05c;--ok:#47d18c;--bad:#ff7a7a;--bd:#25483f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;box-shadow:0 6px 24px rgba(15,157,131,.14)}
+h1{font-size:2rem;margin:.2em 0}h2{margin:0 0 .5em}h3{margin:1em 0 .3em}
+.mut{color:var(--mut)}.center{text-align:center}
+.dice{font-size:4rem}
+input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem;margin:6px 0 12px}
+input:focus{outline:none;border-color:var(--pri)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 20px;font-weight:700;background:var(--pri);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.alt):not(.opt):not(.lvb){color:#06201a}}
+button.alt{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+button:disabled{opacity:.9;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.dots i{width:28px;height:6px;border-radius:4px;background:var(--bd)}.dots i.on{background:var(--pri)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+.box{background:var(--bg);border-left:5px solid var(--pri2);border-radius:12px;padding:12px 14px;margin:10px 0}
+.f{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--pri)}
+details{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.lv{display:grid;gap:12px;margin:16px 0}
+.lv button{text-align:left;padding:16px;background:var(--bg);color:var(--tx);border:2px solid var(--bd)}
+.lv button:hover{border-color:var(--pri)}
+.hud{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:16px}.bar b{display:block;height:100%;background:var(--pri2);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:2px solid var(--bd);margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt:disabled{color:var(--tx)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{padding:12px 14px;border-radius:12px;margin-top:10px;background:var(--bg)}
+.stars{font-size:2.6rem;letter-spacing:6px}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.8rem;font-weight:700;background:var(--pri2);color:#1d1b3a}
+body{background:linear-gradient(120deg,var(--bg),var(--bd),var(--bg));background-size:300% 300%;animation:gs 18s ease infinite}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;bottom:-60px;color:var(--pri);opacity:.14;font-weight:800;animation:rise linear infinite}
+.wrap{position:relative;z-index:1}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+@keyframes gs{50%{background-position:100% 50%}}
+.bounce{display:inline-block;animation:bnc 1.6s ease-in-out infinite}
+@keyframes bnc{50%{transform:translateY(-14px) rotate(-6deg)}}
+.enter{animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.98)}}
+.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pop{display:inline-block;animation:pp .5s}
+@keyframes pp{40%{transform:scale(1.6);color:var(--pri2)}}
+.opt{transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){transform:translateX(4px)}
+.opt.ok{animation:pls .6s}
+@keyframes pls{40%{transform:scale(1.04)}}
+.cf{position:fixed;top:-14px;width:10px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:var(--card);border:2px solid var(--pri);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700;animation:cp .4s both}
+@keyframes cp{from{opacity:0;transform:scale(.3) translateY(10px)}}
+.tiles{display:flex;gap:8px;margin:8px 0}
+.tile{width:46px;height:46px;border-radius:12px;background:var(--pri);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:1.3rem;animation:cp .45s both}
+button.sm{padding:2px 12px;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="wrap"><div id="app"></div></div>
+<script>
+var S={page:0,name:"",kelas:"",lv:null,i:0,score:0,lives:3,streak:0,right:0,picked:null,res:{}};
+var LV={
+mudah:{label:"Mudah",ic:"🌱",pts:10,q:[
+["Rina punya 3 baju dan 2 celana. Berapa banyak pasangan baju dan celana yang dapat dipakai?",["6","5","8","9","12"],"Aturan perkalian: 3 × 2 = 6 pasangan."],
+["Nilai dari 5! adalah …",["120","25","60","24","100"],"5! = 5 × 4 × 3 × 2 × 1 = 120."],
+["Ke sekolah dapat naik bus melalui 3 rute atau angkot melalui 2 rute. Banyak cara pergi ke sekolah adalah …",["5","6","1","3","2"],"Dua pilihan yang tidak dilakukan bersamaan memakai aturan penjumlahan: 3 + 2 = 5."],
+["Nilai dari 4! adalah …",["24","16","12","10","8"],"4! = 4 × 3 × 2 × 1 = 24."],
+["Nilai dari 0! adalah …",["1","0","Tidak terdefinisi","10","2"],"Menurut definisi, 0! = 1."],
+["Tiga huruf A, B, dan C disusun dalam satu baris. Banyak susunan yang mungkin adalah …",["6","3","9","12","27"],"Permutasi 3 unsur: 3! = 3 × 2 × 1 = 6."],
+["Sebuah kantin menyediakan 4 jenis makanan dan 3 jenis minuman. Banyak cara memilih satu makanan dan satu minuman adalah …",["12","7","1","16","24"],"Memilih makanan dan minuman memakai aturan perkalian: 4 × 3 = 12."]]},
+sedang:{label:"Sedang",ic:"🔥",pts:20,q:[
+["Dari 5 orang akan dipilih seorang ketua dan seorang wakil ketua. Banyak cara pemilihan adalah …",["20","10","25","15","30"],"Urutan diperhatikan (jabatan berbeda), jadi P(5,2) = 5 × 4 = 20."],
+["Dari 5 orang akan dipilih 2 orang untuk mewakili kelas (tanpa jabatan). Banyak cara pemilihan adalah …",["10","20","5","25","7"],"Urutan tidak diperhatikan, jadi C(5,2) = 5!/(2!·3!) = 10."],
+["Dari angka 1, 2, 3, 4, 5 akan disusun bilangan 3 digit tanpa pengulangan angka. Banyak bilangan yang terbentuk adalah …",["60","125","10","15","120"],"Ratusan 5 pilihan, puluhan 4 pilihan, satuan 3 pilihan: 5 × 4 × 3 = 60."],
+["Banyak susunan berbeda dari huruf-huruf pada kata BUKU adalah …",["12","24","6","8","4"],"Ada 4 huruf dengan huruf U muncul 2 kali: 4!/2! = 12."],
+["Enam orang duduk mengelilingi meja bundar. Banyak cara duduk yang berbeda adalah …",["120","720","60","24","360"],"Permutasi siklis: (6 − 1)! = 5! = 120."],
+["Dari 8 siswa akan dipilih 3 siswa untuk lomba cerdas cermat. Banyak cara memilihnya adalah …",["56","336","24","40","112"],"C(8,3) = 8!/(3!·5!) = (8×7×6)/6 = 56."],
+["Dari angka 1, 2, 3, 4 disusun bilangan genap 2 digit tanpa pengulangan. Banyak bilangan yang terbentuk adalah …",["6","8","12","4","10"],"Satuan harus 2 atau 4 (2 pilihan), puluhan sisa 3 pilihan: 2 × 3 = 6."]]},
+sulit:{label:"Sulit",ic:"⚡",pts:30,q:[
+["Dari angka 0, 1, 2, 3, 4 disusun bilangan 3 digit berbeda. Banyak bilangan yang terbentuk adalah …",["48","60","100","64","24"],"Ratusan tidak boleh 0 (4 pilihan), puluhan 4 pilihan (termasuk 0), satuan 3 pilihan: 4 × 4 × 3 = 48."],
+["Banyak susunan berbeda dari huruf-huruf pada kata MATEMATIKA adalah …",["151200","302400","75600","3628800","50400"],"10 huruf dengan M berulang 2 kali, A 3 kali, T 2 kali: 10!/(2!·3!·2!) = 3.628.800/24 = 151.200."],
+["Dari 5 pria dan 4 wanita akan dibentuk tim beranggotakan 3 pria dan 2 wanita. Banyak cara membentuk tim adalah …",["60","126","30","120","20"],"C(5,3) × C(4,2) = 10 × 6 = 60."],
+["Lima orang berfoto berjajar dalam satu baris. Jika A dan B harus selalu berdampingan, banyak susunan yang mungkin adalah …",["48","24","120","96","72"],"Anggap A dan B satu kelompok: 4 unsur dapat disusun 4! = 24 cara, dan A, B dapat bertukar tempat 2! = 2 cara. Jadi 24 × 2 = 48."],
+["Dari 7 orang akan dipilih 3 orang sebagai panitia. Jika dua orang tertentu tidak boleh terpilih bersamaan, banyak cara memilih adalah …",["30","35","25","20","10"],"Semua kemungkinan C(7,3) = 35. Kasus kedua orang itu bersama: tinggal pilih 1 dari 5 orang lain = 5. Jadi 35 − 5 = 30."],
+["Jika P(n,2) = 42, maka nilai n adalah …",["7","6","8","21","9"],"P(n,2) = n(n − 1) = 42. Karena 7 × 6 = 42, maka n = 7."],
+["Dalam sebuah pertemuan, 10 orang saling berjabat tangan satu kali dengan setiap orang lainnya. Banyak jabat tangan adalah …",["45","90","100","55","20"],"Jabat tangan tidak memperhatikan urutan: C(10,2) = 45."],
+["Dari angka 1, 2, 3, 4, 5, 6 disusun bilangan ganjil 4 digit tanpa pengulangan. Banyak bilangan yang terbentuk adalah …",["180","120","360","90","60"],"Satuan harus ganjil (1, 3, 5: 3 pilihan). Tiga digit lainnya dari 5 angka tersisa: 5 × 4 × 3 = 60. Jadi 3 × 60 = 180."]]}};
+var MAT=[
+["Aturan penjumlahan","Jika suatu kejadian dapat terjadi dengan <b>m</b> cara <i>atau</i> kejadian lain dengan <b>n</b> cara, dan keduanya tidak terjadi bersamaan, maka banyak cara seluruhnya:<br><span class='f'>m + n</span>","Ke kota B dapat naik kereta (2 pilihan jadwal) atau bus (4 pilihan jadwal). Berapa banyak pilihan perjalanan?","Pilih salah satu moda, jadi 2 + 4 = 6 pilihan."],
+["Aturan perkalian","Jika tahap pertama dapat dilakukan dengan <b>m</b> cara <i>dan</i> tahap kedua dengan <b>n</b> cara, maka seluruhnya:<br><span class='f'>m × n</span>","Dari kota A ke B ada 3 jalan, dari B ke C ada 4 jalan. Berapa cara dari A ke C melalui B?","Dua tahap berurutan, jadi 3 × 4 = 12 cara."],
+["Faktorial","<span class='f'>n! = n × (n−1) × (n−2) × … × 2 × 1</span><br>Ketentuan khusus: 0! = 1 dan 1! = 1.","Hitung 6!/4!.","6!/4! = (6 × 5 × 4!)/4! = 6 × 5 = 30."],
+["Permutasi (urutan diperhatikan)","Permutasi k unsur dari n unsur: <span class='f'>P(n,k) = n! / (n−k)!</span><br>Unsur ada yang sama: <span class='f'>n! / (k₁! · k₂! · …)</span><br>Permutasi siklis (melingkar): <span class='f'>(n−1)!</span>","Dari 6 siswa dipilih ketua, sekretaris, dan bendahara. Berapa banyak cara?","P(6,3) = 6 × 5 × 4 = 120 cara."],
+["Kombinasi (urutan tidak diperhatikan)","<span class='f'>C(n,k) = n! / (k! · (n−k)!)</span><br>Dipakai saat hanya memilih, misalnya membentuk tim atau panitia, tanpa membedakan jabatan.","Dari 6 siswa dipilih 3 siswa untuk tim. Berapa banyak cara?","C(6,3) = (6×5×4)/(3×2×1) = 20 cara."]];
+var TUJ=["Menentukan banyak cara dengan aturan penjumlahan dan aturan perkalian.","Menghitung nilai faktorial dan menyederhanakan bentuk faktorial.","Menentukan banyak susunan dengan permutasi, termasuk unsur yang sama dan permutasi siklis.","Menentukan banyak pilihan dengan kombinasi.","Membedakan kapan harus memakai permutasi dan kapan kombinasi.","Menyelesaikan soal cerita pencacahan dalam kehidupan sehari-hari."];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dots(n){var h='<div class="dots">';for(var i=0;i<4;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>'}
+function go(p){S.page=p;FRESH=true;render();window.scrollTo(0,0)}
+function stars(){var pct=S.right/S.qs.length;return S.lives===0?(pct>=.6?1:0):(pct>=.85?3:pct>=.6?2:1)}
+function render(){
+var a=document.getElementById("app"),h="";
+if(S.page===0){
+h='<div class="card center"><div class="dice bounce">🧮</div><span class="badge">Matematika · Kaidah Pencacahan</span><h1>Misi Pencacahan</h1><p class="mut">Pelajari aturan menghitung, lalu selesaikan misi dari level mudah sampai sulit!</p><div style="text-align:left"><label>Nama</label><input id="nm" placeholder="Tulis nama kamu" value="'+esc(S.name)+'"><label>Kelas</label><input id="kl" placeholder="Contoh: 12 IPA 1" value="'+esc(S.kelas)+'"></div><button onclick="start()">Mulai ▶</button></div>';
+}else if(S.page===1){
+h='<div class="card">'+dots(1)+'<h2>🎯 Tujuan Pembelajaran</h2><p class="mut">Setelah belajar dan bermain, kamu mampu:</p><ul>'+TUJ.map(function(t){return"<li>"+t+"</li>"}).join("")+'</ul><div class="nav"><button class="alt" onclick="go(0)">← Kembali</button><button onclick="go(2)">Materi →</button></div></div>';
+}else if(S.page===2){
+h='<div class="card">'+dots(2)+'<h2>📘 Materi dan Contoh Soal</h2><div id="demo"></div>'+MAT.map(function(m,i){return'<h3>'+(i+1)+'. '+m[0]+'</h3><div class="box">'+m[1]+'</div><details><summary>Contoh soal</summary><p>'+m[2]+'</p><p><b>Pembahasan:</b> '+m[3]+'</p></details>'}).join("")+'<div class="nav"><button class="alt" onclick="go(1)">← Kembali</button><button onclick="go(3)">Latihan Soal →</button></div></div>';
+}else if(S.page===3){
+h='<div class="card">'+dots(3)+'<h2>🎮 Pilih Level</h2><p class="mut">Kamu punya 3 nyawa ❤️ di setiap level. Jawaban beruntun memberi bonus skor!</p><div class="lv">'+Object.keys(LV).map(function(k){var r=S.res[k];return'<button onclick="begin(\''+k+'\')"><b>'+LV[k].ic+' '+LV[k].label+'</b> <span class="mut">· '+LV[k].q.length+' soal · '+LV[k].pts+' poin/soal</span>'+(r?'<br><span class="mut">Skor terbaik: '+r.score+' · '+'⭐'.repeat(r.stars)+'</span>':'')+'</button>'}).join("")+'</div><div class="nav"><button class="alt" onclick="go(2)">← Materi</button><button class="alt" onclick="go(0)">Cover</button></div></div>';
+}else if(S.page===4){
+var L=LV[S.lv],q=S.qs[S.i];
+h='<div class="card"><div class="hud"><span>'+L.ic+' '+L.label+'</span><span>Skor: '+S.score+'</span><span>'+'❤️'.repeat(S.lives)+'🖤'.repeat(3-S.lives)+'</span><span>🔥 '+S.streak+'</span></div><div class="bar"><b style="width:'+(S.i/S.qs.length*100)+'%"></b></div><p class="mut">Soal '+(S.i+1)+' dari '+S.qs.length+'</p><h3 style="margin-top:0">'+q.q+'</h3>';
+q.o.forEach(function(o,j){var c="";if(S.picked!==null){if(j===q.a)c=" ok";else if(j===S.picked)c=" bad"}h+='<button class="opt'+c+'" '+(S.picked!==null?'disabled':'')+' onclick="ans('+j+')">'+String.fromCharCode(65+j)+'. '+o+'</button>'});
+if(S.picked!==null){var good=S.picked===q.a;h+='<div class="fb"><b>'+(good?'✅ Benar!':'❌ Belum tepat. Jawaban: '+String.fromCharCode(65+q.a)+'.')+'</b> '+q.e+'</div><div class="nav"><span></span><button onclick="next()">'+((S.lives===0||S.i===S.qs.length-1)?'Lihat Hasil':'Lanjut →')+'</button></div>'}
+h+='</div>';
+}else{
+var tot=S.qs.length,st=stars();
+h='<div class="card center"><h2>'+(S.lives===0?'💔 Nyawa Habis':'🏆 Level Selesai!')+'</h2><div class="stars">'+(st?'⭐'.repeat(st):'—')+'</div><p><b>'+esc(S.name)+'</b> · Kelas '+esc(S.kelas)+'</p><p>Level <b>'+LV[S.lv].label+'</b><br>Benar: <b>'+S.right+' / '+tot+'</b><br>Skor: <b>'+S.score+'</b></p><p class="mut">'+(st===3?'Luar biasa! Kamu jago pencacahan.':st>=1?'Bagus! Ulangi agar bintangmu bertambah.':'Jangan menyerah. Baca materi lagi lalu coba kembali.')+'</p><div class="nav" style="justify-content:center;flex-wrap:wrap"><button class="alt" onclick="go(2)">📘 Baca Materi</button><button class="alt" onclick="begin(S.lv)">🔄 Ulangi</button><button onclick="go(3)">Pilih Level</button></div></div>';
+}
+a.innerHTML=h;var c=a.firstChild;if(c&&FRESH)c.classList.add('enter');FRESH=false;if(S.fx==='bad'&&c)c.classList.add('shake');if(S.fx==='ok'){var sc=a.querySelector('.hud span:nth-child(2)');if(sc)sc.classList.add('pop')}S.fx=null;if(S.page===2)drawDemo();if(S.page===5&&stars()===3)confetti(80)}
+function start(){S.name=document.getElementById("nm").value.trim()||"Pemain";S.kelas=document.getElementById("kl").value.trim()||"-";go(1)}
+function begin(k){S.lv=k;S.i=0;S.score=0;S.lives=3;S.streak=0;S.right=0;S.picked=null;
+S.qs=sh(LV[k].q).map(function(x){var o=x[1].map(function(t,i){return{t:t,c:i===0}});o=sh(o);return{q:x[0],o:o.map(function(z){return z.t}),a:o.findIndex(function(z){return z.c}),e:x[2]}});
+go(4)}
+function ans(j){if(S.picked!==null)return;S.picked=j;var q=S.qs[S.i];
+if(j===q.a){S.right++;S.streak++;S.score+=LV[S.lv].pts+(S.streak>1?(S.streak-1)*5:0)}else{S.lives--;S.streak=0}
+S.fx=(j===q.a)?'ok':'bad';render();if(S.fx==='ok')confetti(S.streak>=3?55:24)}
+function next(){S.picked=null;
+if(S.lives===0||S.i===S.qs.length-1){var st=stars();var old=S.res[S.lv];if(!old||S.score>old.score)S.res[S.lv]={score:S.score,stars:st};S.page=5;FRESH=true;render();window.scrollTo(0,0);return}
+S.i++;FRESH=true;render();window.scrollTo(0,0)}
+var FRESH=true;
+function confetti(n){var cols=['#0f9d83','#ff8a3d','#ffd23f','#6c4cf1','#ff5d8f'];for(var i=0;i<n;i++){var d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'vw';d.style.background=cols[i%5];d.style.animationDuration=(1.4+Math.random()*1.4)+'s';d.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(d);(function(x){setTimeout(function(){x.remove()},3400)})(d)}}
+(function(){var b=document.getElementById('bg'),sy=['×','+','!','P','C','n!','3','7','12','24','∑'];for(var i=0;i<16;i++){var e=document.createElement('span');e.textContent=sy[i%sy.length];e.style.left=(Math.random()*96)+'vw';e.style.fontSize=(18+Math.random()*34)+'px';e.style.animationDuration=(12+Math.random()*14)+'s';e.style.animationDelay=(-Math.random()*20)+'s';b.appendChild(e)}})();
+var DM={a:3,b:2},PM=['A','B','C','D'];
+function dm(k,d){DM[k]=Math.max(1,Math.min(6,DM[k]+d));drawDemo()}
+function shuf(){PM=sh(PM);drawDemo()}
+function drawDemo(){var el=document.getElementById('demo');if(!el)return;var c='',t='',i,j;for(i=1;i<=DM.a;i++)for(j=1;j<=DM.b;j++)c+='<span class="chip" style="animation-delay:'+(((i-1)*DM.b+j-1)*40)+'ms">👕'+i+' + 👖'+j+'</span>';PM.forEach(function(x,k){t+='<span class="tile" style="animation-delay:'+(k*70)+'ms">'+x+'</span>'});el.innerHTML='<div class="box"><b>🎛️ Mesin Perkalian (coba sendiri!)</b><p>Baju <button class="alt sm" onclick="dm(\'a\',-1)">−</button> <b>'+DM.a+'</b> <button class="alt sm" onclick="dm(\'a\',1)">+</button> &nbsp; Celana <button class="alt sm" onclick="dm(\'b\',-1)">−</button> <b>'+DM.b+'</b> <button class="alt sm" onclick="dm(\'b\',1)">+</button></p><div class="chips">'+c+'</div><p class="f">'+DM.a+' × '+DM.b+' = '+(DM.a*DM.b)+' pasangan</p></div><div class="box"><b>🔀 Mesin Permutasi</b><div class="tiles">'+t+'</div><button class="alt sm" onclick="shuf()">Acak susunan</button> <span class="mut">4! = 24 susunan berbeda</span></div>'}
+render();
+</script>
+</body>
+</html>
